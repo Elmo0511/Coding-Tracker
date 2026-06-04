@@ -54,6 +54,8 @@ partial class Program
                     CodingSession sessionToUpdate = DB.ReadSessionById(updateId);
                     if (sessionToUpdate != null)
                     {
+                        Console.WriteLine("Current session details:");
+                        Console.WriteLine(sessionToUpdate.ReadSession());
                         Console.Write("Enter new date (yyyy-MM-dd): ");
                         sessionToUpdate.Date = DateOnly.Parse(Console.ReadLine());
                         Console.Write("Enter new start time (HH:mm): ");
@@ -92,7 +94,7 @@ partial class Program
                         Console.WriteLine("Coding Sessions:");
                         foreach (var session in sessions)
                         {
-                            Console.WriteLine(session);
+                            Console.WriteLine(session.ReadSession());
                         }
                     }
                     else

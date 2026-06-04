@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\shinu\\Desktop\\esperimento\\Coding Tracker\\Coding Tracker\\Coding Tracker.csproj": {}
+    "c:\\Users\\shinu\\Desktop\\esperimento\\Coding Tracker\\Coding Tracker\\Coding Tracker.csproj": {}
   },
   "projects": {
-    "C:\\Users\\shinu\\Desktop\\esperimento\\Coding Tracker\\Coding Tracker\\Coding Tracker.csproj": {
+    "c:\\Users\\shinu\\Desktop\\esperimento\\Coding Tracker\\Coding Tracker\\Coding Tracker.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\shinu\\Desktop\\esperimento\\Coding Tracker\\Coding Tracker\\Coding Tracker.csproj",
+        "projectUniqueName": "c:\\Users\\shinu\\Desktop\\esperimento\\Coding Tracker\\Coding Tracker\\Coding Tracker.csproj",
         "projectName": "Coding Tracker",
-        "projectPath": "C:\\Users\\shinu\\Desktop\\esperimento\\Coding Tracker\\Coding Tracker\\Coding Tracker.csproj",
+        "projectPath": "c:\\Users\\shinu\\Desktop\\esperimento\\Coding Tracker\\Coding Tracker\\Coding Tracker.csproj",
         "packagesPath": "C:\\Users\\shinu\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\shinu\\Desktop\\esperimento\\Coding Tracker\\Coding Tracker\\obj\\",
+        "outputPath": "c:\\Users\\shinu\\Desktop\\esperimento\\Coding Tracker\\Coding Tracker\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\shinu\\AppData\\Roaming\\NuGet\\NuGet.Config"

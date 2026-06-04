@@ -45,15 +45,17 @@ namespace Coding_Tracker
                 new CodingSession(null, new DateOnly(2024, 6, 3), new DateTime(2024, 6, 3, 18, 0, 0), new DateTime(2024, 6, 3, 19, 15, 0)),
                 new CodingSession(null, new DateOnly(2024, 6, 4), new DateTime(2024, 6, 4, 20, 0, 0), new DateTime(2024, 6, 4, 21, 30, 0)),
                 new CodingSession(null, new DateOnly(2024, 6, 5), new DateTime(2024, 6, 5,8 ,30 ,0 ), new DateTime(2024 ,6 ,5 ,9 ,45 ,0 )),
-                new CodingSession(null ,new DateOnly(2024 ,6 ,6 ), new DateTime(2024 ,6 ,6 ,13 ,0 ,0 ), new DateTime(2024 ,6 ,6 ,14 ,30 ,0 )),
+                new CodingSession(null ,new DateOnly(2024 ,6 ,6 ), new DateTime(2024 ,6 ,6 ,13 ,0 ,0 ), new DateTime(2024 ,6 ,6 ,14 ,30 ,0)),
                 new CodingSession(null ,new DateOnly(2024 ,6 ,7 ), new DateTime(2024 ,6 ,7 ,17 ,0 ,0 ), new DateTime(2024 ,6 ,7 ,18 ,15 ,0 ))
             };
             string cmd= @"
                 INSERT OR IGNORE INTO Sessions (Date, Start, End, Duration) 
                 VALUES (@Date, @StartTime, @EndTime, @Duration)
                     ";
-            //Connection.Execute(cmd, examples.Select(s => new { date = s.Date.ToString("yyyy-MM-dd"), start = s.StartTime.ToString("yyyy-MM-dd HH:mm:ss"), end = s.EndTime.ToString("yyyy-MM-dd HH:mm:ss") }));
-            Connection.Execute(cmd, examples);
+            foreach (var session in examples)
+            {
+                Connection.Execute(cmd, new { Date = session.ReadDate(), StartTime = session.ReadStartTime(), EndTime = session.ReadEndTime(), Duration = session.ReadDuration() });
+            }
         }
 
         public void InsertSession(CodingSession session)
@@ -62,8 +64,9 @@ namespace Coding_Tracker
             string cmd= @"
                 INSERT OR IGNORE INTO Sessions (Date, Start, End, Duration) 
                 VALUES (@Date, @StartTime, @EndTime, @Duration)";
-            //Connection.Execute(cmd, new { Date = session.Date.ToString("yyyy-MM-dd"), StartTime = session.StartTime.ToString("yyyy-MM-dd HH:mm:ss"), EndTime = session.EndTime.ToString("yyyy-MM-dd HH:mm:ss"), Duration = session.Duration.ToString() });
-            Connection.Execute(cmd, session);
+            //aggiungere contrllo per sessioni che finiscono in un giorno diverso da quello di inizio
+            Connection.Execute(cmd, new { Date = session.ReadDate(), StartTime = session.ReadStartTime(), EndTime = session.ReadEndTime(), Duration = session.ReadDuration() });
+            
         }
 
         public void DeleteSession(int id)
@@ -80,8 +83,8 @@ namespace Coding_Tracker
                 UPDATE Sessions 
                 SET Date = @Date, Start = @StartTime, End = @EndTime, Duration = @Duration
                 WHERE ID = @Id";
-            //Connection.Execute(cmd, new { date = session.Date.ToString("yyyy-MM-dd"), start = session.StartTime.ToString("yyyy-MM-dd HH:mm:ss"), end = session.EndTime.ToString("yyyy-MM-dd HH:mm:ss"), id = session.Id });
-            Connection.Execute(cmd, session);
+            Connection.Execute(cmd, new { Date = session.ReadDate(), StartTime = session.ReadStartTime(), EndTime = session.ReadEndTime(), Duration = session.ReadDuration(), Id = session.Id });
+            
         }
         public void ResetDatabase()
         {
@@ -93,12 +96,30 @@ namespace Coding_Tracker
         public List<CodingSession> ReadSessions()
         {
             string cmd = "SELECT * FROM Sessions";
-            return Connection.Query<CodingSession>(cmd).ToList();
+
+            return Connection.Query(cmd)
+                .Select(row => new CodingSession
+                {
+                    Id = (int) row.ID,
+                    Date = DateOnly.Parse(row.Date),
+                    StartTime = DateTime.Parse(row.Start),
+                    EndTime = DateTime.Parse(row.End)
+                })
+                .ToList();
         }
-        public CodingSession ReadSessionById(int id)
+        public CodingSession? ReadSessionById(int id)
         {
             string cmd = "SELECT * FROM Sessions WHERE ID = @codice";
-            return Connection.QueryFirstOrDefault<CodingSession>(cmd, new { codice = id });
+
+            return Connection.Query(cmd, new { codice = id })
+                .Select(row => new CodingSession
+                {
+                    Id = (int)row.ID,
+                    Date = DateOnly.Parse(row.Date),
+                    StartTime = DateTime.Parse(row.Start),
+                    EndTime = DateTime.Parse(row.End)
+                })
+                .FirstOrDefault();
         }
     }
 }

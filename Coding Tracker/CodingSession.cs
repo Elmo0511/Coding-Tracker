@@ -10,7 +10,7 @@ namespace Coding_Tracker
 
         public CodingSession()
         {
-            Id = null;
+            Id = 0;
             Date = DateOnly.FromDateTime(DateTime.Now);
             StartTime = DateTime.Now;
             EndTime = DateTime.Now;
@@ -22,9 +22,15 @@ namespace Coding_Tracker
             StartTime = startTime;
             EndTime = endTime;
         }
-        public override string ToString()
+        public string ReadDate() => Date.ToString("yyyy-MM-dd");
+        public string ReadStartTime() => StartTime.ToString("yyyy-MM-dd HH:mm:ss");
+        public string ReadEndTime() => EndTime.ToString("yyyy-MM-dd HH:mm:ss");
+
+        public string ReadDuration() => Duration.ToString(@"hh\:mm\:ss");
+
+        public string ReadSession()
         {
-            return $"[{Id}] {Date}: {StartTime:yyyy-MM-dd HH:mm} - {EndTime:yyyy-MM-dd HH:mm} ({Duration.TotalMinutes} min)";
+            return $"ID: {Id}, Date: {ReadDate()}, Start: {ReadStartTime()}, End: {ReadEndTime()}, Duration: {ReadDuration()}";
         }
     }
 }
