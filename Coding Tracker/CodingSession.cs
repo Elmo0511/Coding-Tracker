@@ -23,10 +23,10 @@ namespace Coding_Tracker
             EndTime = endTime;
         }
         public string ReadDate() => Date.ToString("yyyy-MM-dd");
-        public string ReadStartTime() => StartTime.ToString("yyyy-MM-dd HH:mm:ss");
-        public string ReadEndTime() => EndTime.ToString("yyyy-MM-dd HH:mm:ss");
+        public string ReadStartTime() => StartTime.ToString("HH:mm");
+        public string ReadEndTime() => EndTime.ToString("HH:mm");
 
-        public string ReadDuration() => Duration.ToString(@"hh\:mm\:ss");
+        public string ReadDuration() => Duration.TotalMinutes.ToString();
 
         public string ReadSession()
         {

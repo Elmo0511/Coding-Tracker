@@ -1,6 +1,0 @@
--prova ad usare codingsession per inserire date e tempi e vedi che tipo torna 
--aggiorna dbhandler in modo da usare oggetti di tipo CodingSession
--aggiungi la funzione read a dbhandler
--costruzione del menu
-integrazione spectre.console
-validazione delle date

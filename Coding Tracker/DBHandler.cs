@@ -1,7 +1,8 @@
 
-
+using System;
 using Microsoft.Data.Sqlite;
 using Dapper;
+
 namespace Coding_Tracker
 {
     public class DBHandler
