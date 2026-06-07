@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "Cavgro/yzn4=",
+  "dgSpecHash": "af8iH5LHy3c=",
   "success": true,
-  "projectFilePath": "c:\\Users\\shinu\\Desktop\\esperimento\\Coding Tracker\\Coding Tracker\\Coding Tracker.csproj",
+  "projectFilePath": "C:\\Users\\shinu\\Desktop\\esperimento\\Coding Tracker\\Coding Tracker\\Coding Tracker.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\shinu\\.nuget\\packages\\dapper\\2.1.79\\dapper.2.1.79.nupkg.sha512",
     "C:\\Users\\shinu\\.nuget\\packages\\microsoft.data.sqlite\\10.0.8\\microsoft.data.sqlite.10.0.8.nupkg.sha512",
